@@ -7,8 +7,8 @@ const NAV_ITEMS = [
     items: [
       { label: 'Apply now',                action: 'form-buy' },
       { label: 'Purchase rates',           action: 'rates' },
-      { label: 'Affordability calculator', action: 'form-buy' },
-      { label: 'Mortgage calculator',      action: 'form-buy' },
+      { label: 'Affordability calculator', action: 'affordability' },
+      { label: 'Mortgage calculator',      action: 'mortgage-calc' },
       { label: 'Rent vs buy calculator',   action: 'form-buy' },
       { label: 'Find an agent',            action: 'form-buy' },
       { label: 'VA loans',                 action: 'form-buy' },
@@ -81,7 +81,6 @@ function UserSVG({ size = 16 }) {
   )
 }
 
-/* ── Chevron SVG for mobile drawer items ── */
 function ChevronDown({ open }) {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
@@ -91,7 +90,6 @@ function ChevronDown({ open }) {
   )
 }
 
-/* ── Desktop dropdown ── */
 function NavDropdown({ nav, onNavigate }) {
   const [isOpen, setIsOpen] = useState(false)
   const ref = useRef(null)
@@ -128,7 +126,6 @@ function NavDropdown({ nav, onNavigate }) {
   )
 }
 
-/* ── Mobile drawer accordion item ── */
 function MobileAccordion({ nav, onNavigate, onClose }) {
   const [isOpen, setIsOpen] = useState(false)
   return (
@@ -173,19 +170,16 @@ export default function Navbar({ currentPage, onNavigate }) {
       <nav className={styles.nav}>
         <div className={styles.navInner}>
 
-          {/* Logo — left */}
           <button className={styles.navLogo} onClick={() => onNavigate('home')}>
             PrimeLend
           </button>
 
-          {/* Desktop nav links — center, hidden on mobile */}
           <div className={styles.navLinks}>
             {NAV_ITEMS.map(nav => (
               <NavDropdown key={nav.label} nav={nav} onNavigate={onNavigate} />
             ))}
           </div>
 
-          {/* Desktop right — hidden on mobile */}
           <div className={styles.navRight}>
             <a href="tel:+18005551234" className={styles.navPhone}>
               <PhoneSVG size={15} />
@@ -194,7 +188,6 @@ export default function Navbar({ currentPage, onNavigate }) {
             <button className={styles.navCta} onClick={() => onNavigate('form-buy')}>Get started</button>
           </div>
 
-          {/* Mobile right — phone circle + CTA + hamburger, hidden on desktop */}
           <div className={styles.mobileRight}>
             <a href="tel:+18005551234" className={styles.mobilePhone}>
               <PhoneSVG size={17} color="white" />
@@ -214,10 +207,8 @@ export default function Navbar({ currentPage, onNavigate }) {
         </div>
       </nav>
 
-      {/* ── Mobile full-screen drawer — white overlay ── */}
       {mobileOpen && (
         <div className={styles.drawer}>
-          {/* Drawer top bar */}
           <div className={styles.drawerTop}>
             <button className={styles.drawerLogo} onClick={() => { onNavigate('home'); setMobileOpen(false) }}>
               PrimeLend
@@ -230,28 +221,21 @@ export default function Navbar({ currentPage, onNavigate }) {
             </button>
           </div>
 
-          {/* Nav sections */}
           <div className={styles.drawerBody}>
             {NAV_ITEMS.map(nav => (
               <MobileAccordion key={nav.label} nav={nav} onNavigate={onNavigate} onClose={() => setMobileOpen(false)} />
             ))}
           </div>
 
-          {/* Bottom actions */}
           <div className={styles.drawerFooter}>
-            {/* Phone pill */}
             <a href="tel:+18005551234" className={styles.drawerPhonePill}>
               <PhoneSVG size={18} color="#1c1c1c" />
               <span>Call us anytime at <strong>1-800-555-1234</strong></span>
             </a>
-
-            {/* Get started pill */}
             <button className={styles.drawerCta} onClick={() => { onNavigate('form-buy'); setMobileOpen(false) }}>
               <span className={styles.drawerCtaMain}>Get started</span>
               <span className={styles.drawerCtaSub}>3 min | No credit impact</span>
             </button>
-
-            {/* Sign in pill */}
             <button className={styles.drawerSignin} onClick={() => setMobileOpen(false)}>
               Sign in <UserSVG size={16} />
             </button>
